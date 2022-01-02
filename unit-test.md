@@ -25,12 +25,3 @@ function ListItems(props) {
 }
 
 
-it('should invoke deleteItem callback on button click with item id', () => {
-  const deleteItemMock = jest.fn();
-  const items = [{body: "New note", id: "12345"}];
-
-  wrapper = shallow(<ListItems list={items} deleteItem={deleteItemMock}/>);
-  wrapper.find('#delete').simulate('click');
-
-  expect(deleteItemMock).toHaveBeenCalledWith("12345");
-});
